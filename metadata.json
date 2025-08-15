@@ -1,0 +1,5 @@
+{
+  "name": "Analisador Estratégico de Leilões",
+  "description": "Uma ferramenta de IA que lê editais de leilão de imóveis e gera um relatório estratégico completo para investidores.",
+  "requestFramePermissions": []
+}

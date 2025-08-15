@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador Estratégico de Leilões de Imóveis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Analisador Estratégico de Leilões</h1>
+            <p>Faça o upload do edital em PDF e receba um relatório de inteligência completo para sua tomada de decisão.</p>
+        </header>
+
+        <main>
+            <div id="uploadSection" class="upload-section">
+                <div id="uploadArea" class="upload-area">
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                    <div class="upload-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    </div>
+                    <p class="upload-text"><strong>Clique para escolher um arquivo</strong> ou arraste e solte o edital aqui.</p>
+                    <p class="upload-hint">Apenas arquivos PDF são aceitos.</p>
+                </div>
+                <button id="analyzeBtn" class="analyze-btn" disabled>Analisar Edital</button>
+            </div>
+
+            <div id="processingSection" class="processing-section hidden">
+                <div class="spinner"></div>
+                <h2>Analisando...</h2>
+                <p id="processingStatus">Por favor, aguarde enquanto nosso especialista de IA analisa o documento.</p>
+            </div>
+            
+            <div id="errorSection" class="error-section hidden">
+                 <h3>Ocorreu um Erro</h3>
+                 <p id="errorMessage"></p>
+                 <button id="tryAgainBtn" class="try-again-btn">Tentar Novamente</button>
+            </div>
+
+            <div id="reportSection" class="report-section hidden">
+                <div class="report-header">
+                     <h2>Relatório Estratégico do Imóvel</h2>
+                     <button id="newAnalysisBtn" class="new-analysis-btn">Analisar Outro Edital</button>
+                </div>
+                <div id="reportContent" class="report-content">
+                    <!-- Report cards will be injected here by JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "@google/genai": "https://esm.run/@google/genai"
+        }
+    }
+    </script>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
